@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知愿 · 高考志愿平台</title>
+  <meta name="description" content="知愿高考志愿平台演示原型：查院校分数、填写考生信息、生成冲稳保参考清单。">
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="home" class="min-h-dvh bg-white text-slate-900 antialiased">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="relative overflow-hidden border-b border-slate-200/70 bg-linear-to-b from-blue-50/80 via-white to-white">
+      <div class="pointer-events-none absolute -right-24 top-10 size-72 rounded-full bg-blue-100/50 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-16">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-medium text-blue-700">
+            <iconify-icon icon="@fixed:lucide:sparkles" aria-hidden="true"></iconify-icon>
+            知愿 AI · 冲稳保参考分析
+          </span>
+          <h1 class="mt-5 text-[32px] font-semibold leading-[1.28] tracking-tight text-slate-900 sm:text-[40px]">
+            先用数据看清分数，<br class="hidden sm:block">再做一份安心的志愿
+          </h1>
+          <p class="mt-4 max-w-xl text-[15px] leading-7 text-slate-600">
+            查院校历年投档最低分与最低位次，填写考生信息后生成冲稳保参考清单。页面数据均标注“演示数据”，分析不展示录取概率。
+          </p>
+
+          <form id="home-search" class="mt-7 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm" role="search">
+            <div class="flex flex-col gap-2 sm:flex-row">
+              <div class="relative flex-1">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                  <iconify-icon icon="@fixed:lucide:search" class="text-base" aria-hidden="true"></iconify-icon>
+                </span>
+                <label for="home-q" class="sr-only">搜索院校或专业</label>
+                <input id="home-q" name="q" type="search" autocomplete="off" placeholder="搜索院校或专业，如：计算机、浙江大学"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+              </div>
+              <button type="submit" class="btn btn-primary px-5">查询院校</button>
+            </div>
+          </form>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span class="text-slate-400">热门搜索</span>
+            <button type="button" class="chip chip-sm" data-hot-search="计算机">计算机</button>
+            <button type="button" class="chip chip-sm" data-hot-search="临床医学">临床医学</button>
+            <button type="button" class="chip chip-sm" data-hot-search="法学">法学</button>
+            <button type="button" class="chip chip-sm" data-hot-search="电气工程">电气工程</button>
+            <button type="button" class="chip chip-sm" data-hot-search="金融学">金融学</button>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="analysis.html" class="btn btn-primary">
+              开始分析
+              <iconify-icon icon="@fixed:lucide:arrow-right" class="text-sm" aria-hidden="true"></iconify-icon>
+            </a>
+            <a href="scores.html" class="btn btn-secondary">直接查院校分数</a>
+          </div>
+          <p class="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+            <iconify-icon icon="@fixed:lucide:database" class="text-sm text-slate-400" aria-hidden="true"></iconify-icon>
+            数据来源：各省教育考试院公开投档信息（演示数据）
+          </p>
+        </div>
+
+        <div class="lg:pl-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="grid size-9 place-items-center rounded-xl bg-blue-50 text-blue-600">
+                  <iconify-icon icon="@fixed:lucide:chart-column" class="text-base" aria-hidden="true"></iconify-icon>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">冲稳保参考示例</p>
+                  <p class="text-[11px] text-slate-500">河北 · 物理类 · 620 分 · 位次 11,500</p>
+                </div>
+              </div>
+              <span class="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">演示数据</span>
+            </div>
+
+            <div class="mt-4 flex h-1.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+              <div class="h-full w-[38%] bg-amber-400"></div>
+              <div class="h-full w-[27%] bg-blue-500"></div>
+              <div class="h-full w-[35%] bg-emerald-500"></div>
+            </div>
+            <div class="mt-1.5 flex justify-between text-[10px] text-slate-400">
+              <span>冲</span><span>稳</span><span>保</span>
+            </div>
+
+            <ul class="mt-4 space-y-2.5">
+              <li class="flex items-center gap-3 rounded-xl border border-amber-100 bg-amber-50/50 px-3 py-2.5">
+                <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-amber-100 text-xs font-semibold text-amber-700">冲</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[13px] font-medium text-slate-900">西安电子科技大学</p>
+                  <p class="truncate text-[11px] text-slate-500">计算机科学与技术 · 2024</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] text-slate-400">院校最低位次</p>
+                  <p class="tnum text-[13px] font-semibold text-slate-800">8,900</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/50 px-3 py-2.5">
+                <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-blue-100 text-xs font-semibold text-blue-700">稳</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[13px] font-medium text-slate-900">苏州大学</p>
+                  <p class="truncate text-[11px] text-slate-500">计算机科学与技术 · 2024</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] text-slate-400">院校最低位次</p>
+                  <p class="tnum text-[13px] font-semibold text-slate-800">12,800</p>
+                </div>
+              </li>
+              <li class="flex items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50/50 px-3 py-2.5">
+                <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-100 text-xs font-semibold text-emerald-700">保</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[13px] font-medium text-slate-900">郑州大学</p>
+                  <p class="truncate text-[11px] text-slate-500">计算机科学与技术 · 2024</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] text-slate-400">院校最低位次</p>
+                  <p class="tnum text-[13px] font-semibold text-slate-800">16,500</p>
+                </div>
+              </li>
+            </ul>
+
+            <p class="mt-4 border-t border-slate-100 pt-3 text-[11px] leading-5 text-slate-500">
+              参考年份 2024 · 依据院校最低位次分组 · 结果仅供参考，不展示录取概率
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-5 py-12" aria-labelledby="hot-title">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="hot-title" class="text-xl font-semibold tracking-tight text-slate-900">热门院校</h2>
+          <p class="mt-1.5 text-sm text-slate-500">按关注度挑选的院校示例，数据为演示值。</p>
+        </div>
+        <a href="scores.html" class="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800">
+          查看全部院校分数
+          <iconify-icon icon="@fixed:lucide:arrow-right" class="text-sm" aria-hidden="true"></iconify-icon>
+        </a>
+      </div>
+      <div id="hot-grid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section class="border-y border-slate-200 bg-slate-50/70 py-12" aria-labelledby="flow-title">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 id="flow-title" class="text-xl font-semibold tracking-tight text-slate-900">三步完成一次志愿筛查</h2>
+        <p class="mt-1.5 text-sm text-slate-500">先看数据，再补信息，最后按冲稳保整理清单。</p>
+        <ol class="mt-6 grid gap-4 md:grid-cols-3">
+          <li class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold tracking-widest text-blue-600">STEP 01</span>
+              <iconify-icon icon="@fixed:lucide:search" class="text-lg text-slate-300" aria-hidden="true"></iconify-icon>
+            </div>
+            <h3 class="mt-3 text-[15px] font-semibold text-slate-900">查院校分数</h3>
+            <p class="mt-1.5 text-xs leading-6 text-slate-500">按省份、科类、院校类型筛选，查看 2024 年最低分与最低位次，点开可看分专业数据。</p>
+            <a href="scores.html" class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800">去查分数 →</a>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold tracking-widest text-blue-600">STEP 02</span>
+              <iconify-icon icon="@fixed:lucide:user" class="text-lg text-slate-300" aria-hidden="true"></iconify-icon>
+            </div>
+            <h3 class="mt-3 text-[15px] font-semibold text-slate-900">填写考生信息</h3>
+            <p class="mt-1.5 text-xs leading-6 text-slate-500">填写省份、科类、分数与位次，选择专业偏好和关注点，作为分组依据。</p>
+            <a href="analysis.html" class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800">去填信息 →</a>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-white p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold tracking-widest text-blue-600">STEP 03</span>
+              <iconify-icon icon="@fixed:lucide:sparkles" class="text-lg text-slate-300" aria-hidden="true"></iconify-icon>
+            </div>
+            <h3 class="mt-3 text-[15px] font-semibold text-slate-900">看冲稳保与追问</h3>
+            <p class="mt-1.5 text-xs leading-6 text-slate-500">生成冲稳保分组，查看参考年份、数据依据与推荐理由，并继续追问细节。</p>
+            <a href="analysis.html" class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800">去看分析 →</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-5 py-12" aria-labelledby="source-title">
+      <h2 id="source-title" class="text-xl font-semibold tracking-tight text-slate-900">数据来源与说明</h2>
+      <p class="mt-1.5 text-sm text-slate-500">分数和位次只做参考，最终以官方公布信息为准。</p>
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <span class="grid size-9 place-items-center rounded-lg bg-blue-50 text-blue-600">
+            <iconify-icon icon="@fixed:lucide:database" class="text-base" aria-hidden="true"></iconify-icon>
+          </span>
+          <h3 class="mt-3 text-sm font-semibold text-slate-900">投档分数与位次</h3>
+          <p class="mt-1.5 text-xs leading-6 text-slate-500">整理各省教育考试院公布的普通高校招生本科批投档信息，包含最低分与最低位次。</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <span class="grid size-9 place-items-center rounded-lg bg-blue-50 text-blue-600">
+            <iconify-icon icon="@fixed:lucide:book-open" class="text-base" aria-hidden="true"></iconify-icon>
+          </span>
+          <h3 class="mt-3 text-sm font-semibold text-slate-900">专业与选科要求</h3>
+          <p class="mt-1.5 text-xs leading-6 text-slate-500">依据院校招生章程与专业目录，展示批次、专业组与选科要求等公开信息。</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5">
+          <span class="grid size-9 place-items-center rounded-lg bg-amber-50 text-amber-600">
+            <iconify-icon icon="@fixed:lucide:shield-check" class="text-base" aria-hidden="true"></iconify-icon>
+          </span>
+          <h3 class="mt-3 text-sm font-semibold text-slate-900">演示数据与免责</h3>
+          <p class="mt-1.5 text-xs leading-6 text-slate-500">本原型内的分数、位次、专业信息均为示例，缺失项显示“暂无数据”，分析结果不构成报考建议。</p>
+        </div>
+      </div>
+      <div class="mt-5 flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-6 text-amber-800 sm:flex-row sm:items-center">
+        <iconify-icon icon="@fixed:lucide:info" class="text-base shrink-0" aria-hidden="true"></iconify-icon>
+        <p>提示：AI 分析仅供参考，不展示录取概率。请以各省教育考试院和院校官方发布的信息为准。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="ai-drawer"></div>
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-fit max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2"></div>
+  <div id="demo-state" class="fixed bottom-4 left-4 z-30 hidden items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 shadow-lg backdrop-blur"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

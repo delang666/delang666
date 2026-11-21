@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830"><rect width="1400" height="830" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图3 系统用例图</text>
+<rect x="290" y="85" width="820" height="680" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="700" y="112" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">知愿系统边界</text>
+<ellipse cx="130.0" cy="247.0" rx="17.0" ry="17.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<polyline points="130,264 130,330" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="95,290 165,290" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="98,370 130,330 162,370" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="130" y="395" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">考生 / 家长</text>
+<ellipse cx="1240.0" cy="437.0" rx="17.0" ry="17.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<polyline points="1240,454 1240,520" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1205,480 1275,480" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1208,560 1240,520 1272,560" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1240" y="585" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">管理员</text>
+<ellipse cx="490.0" cy="207.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="490.0" y="207.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">查询院校</text>
+<ellipse cx="490.0" cy="332.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="490.0" y="332.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">查询专业</text>
+<ellipse cx="490.0" cy="457.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="490.0" y="457.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">志愿分析</text>
+<ellipse cx="490.0" cy="582.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="490.0" y="582.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">继续追问</text>
+<ellipse cx="910.0" cy="242.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="910.0" y="242.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">校验信息</text>
+<ellipse cx="910.0" cy="387.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="910.0" y="387.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">查询数据</text>
+<ellipse cx="910.0" cy="547.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="910.0" y="547.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">运行概览</text>
+<ellipse cx="910.0" cy="672.0" rx="130.0" ry="37.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<text x="910.0" y="672.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">数据管理</text>
+<polyline points="170,310 360,207" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="170,310 360,332" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="170,310 360,457" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="170,310 360,582" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="620,457 780,242" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="777.5477733954516,254.766619939512 780,242 768.4752345545477,248.01496312767648" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="332.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">«include»</text>
+<polyline points="620,470 780,387" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="772.2128981266857,397.40966110949944 780,387 767.0052921844351,387.37090266660664" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="450.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">«include»</text>
+<polyline points="1200,500 1040,547" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1200,510 1040,672" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="920" y="740" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">管理用例：拟实现</text></svg>

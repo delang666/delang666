@@ -1,0 +1,35 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+class ChatController {
++chat(memoryId,message)
++analysis(profile)
+}
+class AiRagDemoServiceFactory {
++createAiRagDemoService(id)
+}
+class ChatHistoryService {
++save(message)
++listBySessionId(id)
++restoreMemory(id)
+}
+class UniversityAdmissionTool {
++searchUniversity(name)
++getMajorScores(...)
++getSchoolMinScore(...)
+}
+class UniversityAdmissionService {
++searchUniversities(...)
++getMajorScoresBySchoolId(...)
+}
+class ChatHistoryMapper
+class UniversityController
+class UniversityScoreCacheMapper
+ChatController --> AiRagDemoServiceFactory
+ChatController --> ChatHistoryService
+AiRagDemoServiceFactory --> ChatHistoryService
+AiRagDemoServiceFactory --> UniversityAdmissionTool
+UniversityAdmissionTool --> UniversityAdmissionService
+ChatHistoryService --> ChatHistoryMapper
+UniversityController --> UniversityAdmissionService
+UniversityAdmissionService --> UniversityScoreCacheMapper
+@enduml

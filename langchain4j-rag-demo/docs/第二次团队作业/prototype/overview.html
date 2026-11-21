@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原型预览</title>
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+</head>
+<body class="min-h-dvh bg-[#f5f6f8] font-[system-ui,sans-serif] text-slate-800">
+  <header id="toolbar" class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-white px-5 py-4 sm:px-8">
+    <h1 id="title" class="min-w-0 break-words text-sm font-semibold tracking-wide">原型预览</h1>
+    <div class="flex max-w-full flex-wrap items-center gap-3">
+      <label id="page-picker" hidden class="min-w-0 text-xs text-slate-500"><span class="sr-only">页面</span>
+        <select id="page" aria-label="页面" class="max-w-48 rounded-lg border-0 bg-slate-100 px-3 py-2 text-sm text-slate-700"></select>
+      </label>
+      <div class="inline-flex rounded-xl bg-slate-100 p-1">
+        <button id="show-board" type="button" aria-pressed="true" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm">全部页面</button>
+        <button id="show-demo" type="button" aria-pressed="false" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm">交互演示</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-label="全部页面" class="mx-auto max-w-[1600px] px-5 py-6 sm:px-8">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <nav id="group-picker" aria-label="页面分组" class="flex min-w-0 flex-wrap items-center gap-1"></nav>
+        <label class="flex w-52 max-w-full items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-slate-400 focus-within:outline-2 focus-within:outline-slate-400">
+          <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="search" aria-label="搜索全部页面或分组" type="search" placeholder="搜索页面或分组" class="min-w-0 w-full bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400">
+        </label>
+      </div>
+      <div class="mb-5 flex items-center justify-between gap-3 text-xs text-slate-500">
+        <p id="count" role="status"></p>
+        <p>点击页面，进入演示</p>
+      </div>
+      <div id="board" class="grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,192px),1fr))] items-start justify-items-center gap-x-6 gap-y-8"></div>
+    </section>
+    <section id="demo" aria-label="交互演示" hidden class="min-w-0 p-3">
+      <iframe id="demo-frame" title="交互演示" class="mx-auto block max-w-full border-0 bg-white shadow-sm"></iframe>
+    </section>
+  </main>
+  <script id="prototype-config" type="application/json">
+{
+  "title": "知愿 · 高考志愿平台（桌面原型 · 硅基打工人）",
+  "width": 1440,
+  "height": 900,
+  "layout": "catalog",
+  "pages": [
+    {
+      "name": "首页",
+      "path": "index.html",
+      "group": "核心流程"
+    },
+    {
+      "name": "院校分数",
+      "path": "scores.html",
+      "group": "核心流程"
+    },
+    {
+      "name": "AI 冲稳保分析",
+      "path": "analysis.html",
+      "group": "核心流程"
+    },
+    {
+      "name": "专业详情弹窗",
+      "path": "scores.html?school=thu",
+      "group": "页面状态"
+    },
+    {
+      "name": "分析结果示例",
+      "path": "analysis.html?demo=1",
+      "group": "页面状态"
+    }
+  ],
+  "viewerPath": "overview.html"
+}
+  </script>
+  <script>
+    function initializePrototypeViewer() {
+      const config = JSON.parse(document.getElementById('prototype-config').textContent);
+      const width = Number(config.width), height = Number(config.height);
+      if (!(width > 0 && height > 0 && Number.isFinite(width + height)) || !config.pages?.length) {
+        throw new Error('Set the prototype dimensions and page list before delivery.');
+      }
+      // Embedded srcdoc keeps location at about:srcdoc. The host's base tag
+      // supplies the resource directory, including any historical revision.
+      const resourceBase = new URL(document.baseURI);
+      const viewerUrl = new URL(['about:', 'blob:'].includes(location.protocol)
+        ? config.viewerPath || 'overview.html' : location.href, resourceBase);
+      const pages = config.pages.map((page, index) => ({ ...page, index, group: page.group || '页面', url: new URL(page.path, resourceBase) }));
+      if (pages.some(page => !['http:', 'https:', 'file:'].includes(page.url.protocol)
+        || page.url.origin !== resourceBase.origin || page.url.username || page.url.password
+        || page.url.pathname === viewerUrl.pathname)) {
+        throw new Error('Use local page paths, not the viewer itself.');
+      }
+      const board = document.getElementById('board'), demo = document.getElementById('demo');
+      const frame = document.getElementById('demo-frame'), select = document.getElementById('page');
+      const boardButton = document.getElementById('show-board'), demoButton = document.getElementById('show-demo');
+      const toolbar = document.getElementById('toolbar');
+      const overview = document.getElementById('overview');
+      const groupPicker = document.getElementById('group-picker'), search = document.getElementById('search');
+      const catalog = config.layout === 'catalog';
+      const groups = [...new Set(pages.map(page => page.group))];
+      let selected = 0, boardScroll = 0, activeGroup = '';
+      const thumbnails = new ResizeObserver(entries => entries.forEach(({ target }) => {
+        const scale = Math.min(1, target.clientWidth / width);
+        target.style.height = `${height * scale}px`;
+        const preview = target.querySelector('iframe');
+        if (preview) preview.style.transform = `scale(${scale})`;
+      }));
+      // Keep every page card in the document. Only nearby cards need a live
+      // iframe; fixed aspect ratios preserve scrolling while previews unload.
+      const previewVisibility = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (!target.isConnected || overview.hidden) return;
+        if (isIntersecting) mountPreview(target, pages[Number(target.dataset.index)]);
+        else {
+          target.querySelector('iframe')?.remove();
+          target.querySelector('[data-placeholder]').hidden = false;
+        }
+      }), { rootMargin: '400px 0px' });
+      document.title = document.getElementById('title').textContent = config.title;
+      [{ name: '全部', value: '', count: pages.length }, ...groups.map(name => ({ name, value: name, count: pages.filter(page => page.group === name).length }))].forEach(item => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.group = item.value;
+        button.className = 'max-w-full break-words rounded-lg px-3 py-2 text-xs font-medium text-slate-500 hover:bg-white/70 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm';
+        button.textContent = item.name;
+        const count = document.createElement('span');
+        count.className = 'ml-2 text-[10px] font-normal text-slate-400';
+        count.textContent = item.count;
+        button.append(count);
+        button.addEventListener('click', () => { activeGroup = item.value; search.value = ''; renderBoard(); });
+        groupPicker.append(button);
+      });
+      groups.forEach(name => {
+        const options = document.createElement('optgroup');
+        options.label = name;
+        pages.filter(page => page.group === name).forEach(page => options.append(new Option(page.name, page.index)));
+        select.append(options);
+      });
+      groupPicker.hidden = groups.length < 2;
+      if (catalog) board.className = 'grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,440px),1fr))] items-start justify-items-center gap-x-6 gap-y-8';
+      frame.style.width = `${width}px`;
+      // The child sees a phone-sized viewport and removes its own device edge.
+      // Clip the embedded App here, using the viewer's width for narrow hosts.
+      // Mask filtered child layers as well; radius alone can leave dark corners.
+      if (!catalog) frame.classList.add('rounded-[18px]', 'max-[480px]:rounded-none',
+        '[mask-image:linear-gradient(#fff,#fff)]', 'max-[480px]:[mask-image:none]');
+
+      function fitDemo() {
+        const available = innerHeight - toolbar.getBoundingClientRect().height - 24;
+        frame.style.height = `${available >= 320 ? Math.min(height, available) : height}px`;
+      }
+      function renderBoard() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const matches = pages.filter(page => query
+          ? `${page.group} ${page.name}`.toLocaleLowerCase().includes(query)
+          : !activeGroup || page.group === activeGroup);
+        groupPicker.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(!query && button.dataset.group === activeGroup)));
+        document.getElementById('count').textContent = query || activeGroup
+          ? `${query ? '搜索结果 · ' : ''}${matches.length} / ${pages.length} 个页面`
+          : `${pages.length} 个页面`;
+        if (!matches.some(page => page.index === selected)) selected = matches[0]?.index ?? -1;
+        renderPreviews(matches);
+        if (!matches.length) {
+          const empty = document.createElement('div');
+          empty.className = 'col-span-full py-20 text-center text-sm text-slate-500';
+          const message = document.createElement('p');
+          message.textContent = '没有匹配的页面';
+          const reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'mt-4 rounded-lg bg-white px-4 py-2 text-xs text-slate-800';
+          reset.textContent = '清除筛选';
+          reset.addEventListener('click', () => { search.value = ''; activeGroup = ''; renderBoard(); });
+          empty.append(message, reset);
+          board.append(empty);
+        }
+      }
+      function mountPreview(slot, page) {
+        if (slot.querySelector('iframe')) return;
+        const preview = document.createElement('iframe');
+        const url = new URL(page.url);
+        url.searchParams.set('__prototype_view', 'overview');
+        preview.src = url.href;
+        preview.title = page.name;
+        preview.loading = 'eager';
+        preview.inert = true;
+        preview.tabIndex = -1;
+        preview.setAttribute('aria-hidden', 'true');
+        // Read-only thumbnails have no scrollbar controls. Keep the document
+        // scrollable and leave the separate interactive demo unchanged.
+        preview.addEventListener('load', () => {
+          if (!preview.isConnected) return;
+          const doc = preview.contentDocument;
+          if (!doc?.head) return;
+          const style = doc.createElement('style');
+          style.textContent = `
+            html, body { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+            html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+          `;
+          doc.head.append(style);
+          slot.querySelector('[data-placeholder]').hidden = true;
+        });
+        preview.className = 'pointer-events-none absolute left-0 top-0 origin-top-left border-0';
+        preview.style.width = `${width}px`;
+        preview.style.height = `${height}px`;
+        preview.style.transform = `scale(${Math.min(1, slot.clientWidth / width)})`;
+        slot.prepend(preview);
+      }
+      function renderPreviews(visible) {
+        thumbnails.disconnect();
+        previewVisibility.disconnect();
+        board.replaceChildren();
+        visible.forEach(page => {
+          const card = document.createElement('article');
+          card.className = catalog ? 'w-full max-w-[680px] min-w-0' : 'w-full max-w-[216px] min-w-0';
+          const slot = document.createElement('div');
+          slot.className = 'relative w-full overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_0_rgb(15_23_42/0.06)]';
+          slot.style.aspectRatio = `${width} / ${height}`;
+          slot.dataset.index = page.index;
+          const placeholder = document.createElement('span');
+          placeholder.dataset.placeholder = '';
+          placeholder.setAttribute('aria-hidden', 'true');
+          placeholder.className = 'absolute inset-0 flex items-center justify-center text-xs text-slate-400';
+          placeholder.textContent = '预览加载中';
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'absolute inset-0 cursor-pointer rounded-xl hover:bg-slate-900/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-slate-500';
+          open.setAttribute('aria-label', `进入${page.name}演示`);
+          open.addEventListener('click', () => openPage(page.index));
+          const caption = document.createElement('div');
+          caption.className = 'mt-3 flex min-w-0 items-start gap-2.5 px-0.5';
+          const number = document.createElement('span');
+          number.className = 'pt-0.5 text-[10px] tabular-nums text-slate-400';
+          number.textContent = String(page.index + 1).padStart(2, '0');
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const name = document.createElement('h2');
+          name.className = 'break-words text-xs font-medium leading-5 text-slate-700';
+          name.textContent = page.name;
+          const groupName = document.createElement('p');
+          groupName.className = 'mt-0.5 break-words text-[10px] leading-4 text-slate-400';
+          groupName.textContent = page.group;
+          info.append(name, groupName);
+          caption.append(number, info);
+          slot.append(placeholder, open);
+          card.append(slot, caption);
+          board.append(card);
+          thumbnails.observe(slot);
+          previewVisibility.observe(slot);
+        });
+      }
+      function setMode(showOverview) {
+        if (!showOverview && !overview.hidden) {
+          boardScroll = scrollY;
+        }
+        overview.hidden = !showOverview;
+        demo.hidden = showOverview;
+        document.getElementById('page-picker').hidden = showOverview;
+        boardButton.setAttribute('aria-pressed', String(showOverview));
+        demoButton.setAttribute('aria-pressed', String(!showOverview));
+        if (showOverview) {
+          renderBoard();
+        }
+        else {
+          thumbnails.disconnect();
+          previewVisibility.disconnect();
+          board.replaceChildren();
+          if (!frame.getAttribute('src')) frame.src = pages[selected >= 0 ? selected : Number(select.value)].url.href;
+          fitDemo();
+        }
+        window.scrollTo(0, showOverview ? boardScroll : 0);
+      }
+      function openPage(index) {
+        selected = index;
+        const target = pages[index];
+        select.value = String(index);
+        let current;
+        try { current = frame.contentWindow.location.href; } catch {}
+        if (current !== target.url.href) frame.src = target.url.href;
+        setMode(false);
+      }
+      frame.addEventListener('load', () => {
+        try {
+          const url = new URL(frame.contentWindow.location.href);
+          const exact = pages.findIndex(page => page.url.href === url.href);
+          const samePath = pages.filter(page => page.url.pathname === url.pathname);
+          const index = exact >= 0 ? exact : samePath.length === 1 ? samePath[0].index : -1;
+          if (index >= 0) select.value = String(index);
+        } catch {}
+      });
+      boardButton.addEventListener('click', () => setMode(true));
+      demoButton.addEventListener('click', () => setMode(false));
+      select.addEventListener('change', () => openPage(Number(select.value)));
+      search.addEventListener('input', renderBoard);
+      new ResizeObserver(fitDemo).observe(toolbar);
+      window.addEventListener('resize', fitDemo);
+      setMode(!matchMedia('(max-width: 560px)').matches);
+    }
+    try {
+      initializePrototypeViewer();
+    } catch (error) {
+      document.getElementById('demo').hidden = true;
+      document.getElementById('overview').hidden = false;
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.className = 'col-span-full rounded-xl bg-white p-5 text-sm text-red-700';
+      message.textContent = `总览加载失败：${error.message || '请检查页面清单和预览资源地址。'}`;
+      document.getElementById('board').replaceChildren(message);
+      document.querySelectorAll('#toolbar button, #toolbar select, #search').forEach(control => { control.disabled = true; });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "scope": "文档、图源、原型文件与JavaScript语法静态检查；不连接MySQL或模型，不表示全部业务交互通过",
+  "pdf": {
+    "硅基打工人_数据库设计说明书.pdf": {
+      "pages": 11,
+      "text_characters": 9372
+    },
+    "硅基打工人_系统设计说明书.pdf": {
+      "pages": 13,
+      "text_characters": 7649
+    }
+  },
+  "images": 11,
+  "uml_sources": 11,
+  "js_checked": 9,
+  "static_missing_links": [
+    "prototype\\admin\\index.html -> assets/overview.js"
+  ],
+  "known_unexported_admin_pages": [
+    "admin/cache.html",
+    "admin/knowledge.html"
+  ],
+  "browser_verified": [
+    "首页文字与视觉布局可见",
+    "热门院校卡片加载后可见",
+    "点击AI助手后抽屉展开"
+  ],
+  "browser_not_verified": [
+    "其余页面逐项操作",
+    "原型公网分享访问",
+    "生产API与数据库运行",
+    "SQL迁移执行"
+  ]
+}

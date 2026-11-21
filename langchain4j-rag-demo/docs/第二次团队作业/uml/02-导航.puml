@@ -1,0 +1,16 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+rectangle 前台 {
+[首页]
+[院校分数]
+[AI志愿分析]
+[专业详情]
+[AI助手]
+[院校分数] --> [专业详情]
+[AI志愿分析] --> [AI助手]
+}
+rectangle 后台 {
+[模拟登录] --> [运行概览]
+}
+note bottom: 缓存与知识库管理页面未导出
+@enduml

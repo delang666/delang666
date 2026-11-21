@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+component 页面层
+component 控制层
+component 服务层
+component 数据适配层
+database MySQL
+database Redis
+cloud 录取接口
+cloud 模型服务
+页面层 --> 控制层
+控制层 --> 服务层
+服务层 --> 数据适配层
+数据适配层 --> MySQL
+数据适配层 --> Redis
+数据适配层 --> 录取接口
+数据适配层 --> 模型服务
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+start
+:填写并校验信息;
+if (通过?) then (是)
+:恢复记忆并保存当前用户消息;
+:模型生成与工具查证;
+:流式展示;
+if (正常完成?) then (是)
+:保存完整AI回复;
+else (否)
+:停止或错误提示;
+endif
+else (否)
+:提示错误并保留输入;
+endif
+stop
+@enduml

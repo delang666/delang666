@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650"><rect width="1400" height="650" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图2 现有原型导航与设计边界</text>
+<rect x="510" y="100" width="380" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">前台导航</text>
+<rect x="80" y="270" width="350" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="255.0" y="310.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">首页</text>
+<polyline points="700,180 255,270" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="265.3525863426849,262.13717887668463 255,270 267.59443023947597,273.2218514774851" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="490" y="270" width="350" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="665.0" y="310.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">院校分数</text>
+<polyline points="700,180 665,270" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="663.9726590862374,257.0406570133008 665,270 674.5127967397665,261.1395994341177" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="900" y="270" width="350" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1075.0" y="310.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">AI 志愿分析</text>
+<polyline points="700,180 1075,270" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1062.2977972484052,272.76659452348554 1075,270 1064.9370362123395,261.7697655070932" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="490" y="440" width="350" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="665.0" y="480.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">专业详情弹窗</text>
+<polyline points="665,350 665,440" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="659.345448056554,428.2941876694152 665,440 670.654551943446,428.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="900" y="440" width="350" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1075.0" y="480.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">全局 AI 助手</text>
+<polyline points="1075,350 1075,440" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1069.345448056554,428.2941876694152 1075,440 1080.654551943446,428.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="80" y="440" width="350" height="80" fill="#f4f6f8" stroke="#52677c" stroke-width="2"/>
+<text x="255.0" y="480.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">后台登录 → 运行概览</text>
+<text x="700" y="595" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">缓存管理、知识库管理：仅设计；导出包缺少页面</text></svg>

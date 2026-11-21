@@ -1,0 +1,15 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+actor 页面
+participant ChatController as C
+participant AiRagDemoServiceFactory as F
+participant ChatHistoryService as H
+participant "AI服务与工具" as A
+页面 -> C : 分析请求
+C -> F : 创建服务
+F -> H : 恢复旧记忆
+C -> H : 保存当前用户消息
+C -> A : 对话并按需查工具
+A --> 页面 : 分段输出
+C -> H : 正常完成后保存AI回复
+@enduml

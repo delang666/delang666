@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理员登录 · 知愿管理后台</title>
+  <meta name="description" content="知愿高考志愿平台管理后台原型：管理员登录。">
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-page="login" data-shell="none" class="min-h-dvh text-slate-900 antialiased">
+  <main class="grid min-h-dvh lg:grid-cols-[1.02fr_1fr]">
+    <section class="relative hidden flex-col justify-between overflow-hidden bg-linear-to-br from-blue-800 via-blue-700 to-blue-900 p-10 text-white lg:flex">
+      <div class="pointer-events-none absolute -right-20 top-10 size-72 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-xl bg-white/15 text-white">
+            <iconify-icon icon="@fixed:lucide:graduation-cap" class="text-xl" aria-hidden="true"></iconify-icon>
+          </span>
+          <div class="leading-tight">
+            <p class="text-base font-semibold tracking-tight">知愿</p>
+            <p class="text-xs text-blue-100">管理后台</p>
+          </div>
+        </div>
+
+        <h1 class="mt-14 max-w-md text-[32px] font-semibold leading-[1.35] tracking-tight">
+          把数据来源、缓存和知识库<br>管清楚
+        </h1>
+        <p class="mt-4 max-w-md text-sm leading-7 text-blue-100">
+          面向运营与内容团队的后台原型：核验数据来源、按条件清理缓存、维护知识库文档与索引状态。
+        </p>
+
+        <ul class="mt-10 space-y-4">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
+              <iconify-icon icon="@fixed:lucide:database" class="text-base" aria-hidden="true"></iconify-icon>
+            </span>
+            <div>
+              <p class="text-sm font-medium">数据来源可核验</p>
+              <p class="mt-0.5 text-xs leading-6 text-blue-100">记录来源链接与核验时间，超期来源单独提示。</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
+              <iconify-icon icon="@fixed:lucide:filter" class="text-base" aria-hidden="true"></iconify-icon>
+            </span>
+            <div>
+              <p class="text-sm font-medium">缓存按条件清理</p>
+              <p class="mt-0.5 text-xs leading-6 text-blue-100">按院校、年份、省份、科类筛选，确认后再清理。</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-white/10">
+              <iconify-icon icon="@fixed:lucide:book-open" class="text-base" aria-hidden="true"></iconify-icon>
+            </span>
+            <div>
+              <p class="text-sm font-medium">知识库状态可见</p>
+              <p class="mt-0.5 text-xs leading-6 text-blue-100">导入、启用与索引状态集中管理，失败可重试。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative flex flex-wrap items-center gap-2 text-[11px] text-blue-100">
+        <span class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1">拟实现设计</span>
+        <span class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1">演示数据</span>
+        <span class="ml-auto">产品原型 · 硅基打工人</span>
+      </div>
+    </section>
+
+    <section class="flex flex-col bg-[#f5f7fb]">
+      <div class="flex items-center justify-between px-5 py-4 sm:px-8">
+        <div class="flex items-center gap-2 lg:hidden">
+          <span class="grid size-8 place-items-center rounded-lg bg-blue-600 text-white">
+            <iconify-icon icon="@fixed:lucide:graduation-cap" class="text-base" aria-hidden="true"></iconify-icon>
+          </span>
+          <span class="text-sm font-semibold">知愿 · 管理后台</span>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700">拟实现设计</span>
+          <span class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">演示数据</span>
+        </div>
+      </div>
+
+      <div class="flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
+        <div class="w-full max-w-sm">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+            <h2 class="text-xl font-semibold tracking-tight text-slate-900">管理员登录</h2>
+            <p class="mt-1.5 text-xs leading-6 text-slate-500">使用管理员账号进入后台。本原型不会连接真实登录服务。</p>
+
+            <div id="session-note" class="mt-4 hidden flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+              <iconify-icon icon="@fixed:lucide:circle-check" class="text-sm shrink-0" aria-hidden="true"></iconify-icon>
+              <span class="min-w-0 flex-1">当前已有登录会话</span>
+              <a href="index.html" class="shrink-0 font-medium text-emerald-900 underline">进入后台</a>
+            </div>
+
+            <div id="login-alert" class="mt-4 hidden items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs leading-5 text-red-700" role="alert" data-login-alert>
+              <iconify-icon icon="@fixed:lucide:circle-alert" class="mt-0.5 text-sm shrink-0" aria-hidden="true"></iconify-icon>
+              <span data-login-alert-text></span>
+            </div>
+
+            <form id="login-form" class="mt-5 space-y-4" novalidate>
+              <div>
+                <label for="account" class="field-label">管理员账号 <span class="text-red-500">*</span></label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <iconify-icon icon="@fixed:lucide:user" class="text-sm" aria-hidden="true"></iconify-icon>
+                  </span>
+                  <input id="account" name="account" type="text" autocomplete="username" placeholder="请输入管理员账号"
+                    class="field field-icon-left" aria-describedby="err-account">
+                </div>
+                <p id="err-account" class="field-error" data-error="account" hidden></p>
+              </div>
+
+              <div>
+                <label for="password" class="field-label">密码 <span class="text-red-500">*</span></label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <iconify-icon icon="@fixed:lucide:lock" class="text-sm" aria-hidden="true"></iconify-icon>
+                  </span>
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码"
+                    class="field field-icon-left field-icon-right" aria-describedby="err-password">
+                  <button type="button" id="toggle-password" aria-label="显示密码" aria-pressed="false"
+                    class="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <iconify-icon icon="@fixed:lucide:eye" class="text-sm" aria-hidden="true"></iconify-icon>
+                  </button>
+                </div>
+                <p id="err-password" class="field-error" data-error="password" hidden></p>
+              </div>
+
+              <button type="submit" id="login-submit" class="btn btn-primary w-full">
+                <iconify-icon icon="@fixed:lucide:log-in" class="text-sm" aria-hidden="true"></iconify-icon>
+                登录
+              </button>
+            </form>
+
+            <div class="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] leading-5 text-slate-500">演示账号：<span class="tnum font-medium text-slate-700">admin</span> / <span class="tnum font-medium text-slate-700">demo1234</span></p>
+                <button type="button" id="fill-demo" class="shrink-0 rounded text-[11px] font-medium text-blue-700 hover:text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">填入演示账号</button>
+              </div>
+            </div>
+
+            <p class="mt-4 text-[11px] leading-5 text-slate-400">
+              登录态仅保存在当前浏览器会话中。原型设计，不接入真实鉴权与权限体系。
+            </p>
+          </div>
+
+          <p class="mt-4 text-center text-[11px] text-slate-400">知愿 · 管理后台原型 · 硅基打工人</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-fit max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2"></div>
+
+  <script src="assets/admin.js"></script>
+  <script src="assets/login.js"></script>
+</body>
+</html>

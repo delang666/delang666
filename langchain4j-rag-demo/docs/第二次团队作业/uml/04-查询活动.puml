@@ -1,0 +1,14 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+start
+:解析院校、省份、年份;
+if (缓存可读?) then (是)
+:读取完整列表;
+else (否)
+:请求外部来源;
+:尽力写回缓存;
+endif
+:按科类和专业关键词筛选;
+:返回列表或空结果;
+stop
+@enduml

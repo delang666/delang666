@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820"><rect width="1400" height="820" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图7 AI 分析时序图</text>
+<rect x="8.0" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="95.0" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">页面</text>
+<polyline points="95.0,169 95.0,775" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="310.5" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="397.5" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">控制器</text>
+<polyline points="397.5,169 397.5,775" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="613.0" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">服务工厂</text>
+<polyline points="700.0,169 700.0,775" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="915.5" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1002.5" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">历史服务</text>
+<polyline points="1002.5,169 1002.5,775" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1218.0" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1305.0" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">AI / 工具</text>
+<polyline points="1305.0,169 1305.0,775" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="95.0,220 397.5,220" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="385.7941876694152,225.654551943446 397.5,220 385.7941876694152,214.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="246.25" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">1 分析请求</text>
+<polyline points="397.5,290 700.0,290" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="688.2941876694152,295.654551943446 700.0,290 688.2941876694152,284.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="548.75" y="271.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">2 创建服务</text>
+<polyline points="700.0,360 1002.5,360" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="990.7941876694152,365.654551943446 1002.5,360 990.7941876694152,354.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="851.25" y="341.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">3 恢复旧记忆</text>
+<polyline points="397.5,430 1002.5,430" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="990.7941876694152,435.654551943446 1002.5,430 990.7941876694152,424.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="411.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">4 保存当前用户消息</text>
+<polyline points="397.5,500 1305.0,500" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1293.2941876694151,505.654551943446 1305.0,500 1293.2941876694151,494.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="851.25" y="481.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">5 对话与工具查询</text>
+<polyline points="1305.0,585 95.0,585" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="106.70581233058479,579.345448056554 95.0,585 106.7058123305848,590.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="566.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">6 分段输出</text>
+<polyline points="397.5,680 1002.5,680" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="990.7941876694152,685.654551943446 1002.5,680 990.7941876694152,674.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="661.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">7 正常完成后保存 AI 回复</text></svg>

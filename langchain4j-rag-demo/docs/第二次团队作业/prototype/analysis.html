@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 冲稳保分析 · 知愿</title>
+  <meta name="description" content="填写考生信息，生成冲稳保参考分组，查看参考年份、数据依据与推荐理由。">
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="analysis" class="min-h-dvh bg-white text-slate-900 antialiased">
+  <div id="site-header"></div>
+
+  <main class="mx-auto max-w-6xl px-5 py-8">
+    <nav aria-label="面包屑" class="flex items-center gap-1.5 text-xs text-slate-500">
+      <a href="index.html" class="hover:text-blue-700">首页</a>
+      <iconify-icon icon="@fixed:lucide:chevron-right" class="text-xs text-slate-300" aria-hidden="true"></iconify-icon>
+      <span class="text-slate-700">AI 分析</span>
+    </nav>
+
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">AI 冲稳保分析</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          填写省份、科类、分数与位次，生成冲稳保参考分组。结果标注参考年份与数据依据，不展示录取概率。
+        </p>
+      </div>
+      <a href="scores.html" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
+        <iconify-icon icon="@fixed:lucide:search" class="text-sm" aria-hidden="true"></iconify-icon>
+        先去查院校分数
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start">
+      <form id="candidate-form" novalidate class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-20" aria-label="考生信息">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-900">考生信息</h2>
+          <span class="text-[11px] text-slate-400">带 * 为必填</span>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="f-province" class="field-label">生源省份 <span class="text-red-500">*</span></label>
+              <select id="f-province" name="province" class="field" aria-describedby="err-province">
+                <option value="">请选择</option>
+              </select>
+              <p id="err-province" class="field-error" data-error="province" hidden></p>
+            </div>
+            <div>
+              <label for="f-subject" class="field-label">科类 <span class="text-red-500">*</span></label>
+              <select id="f-subject" name="subject" class="field" aria-describedby="err-subject">
+                <option value="">请选择</option>
+              </select>
+              <p id="err-subject" class="field-error" data-error="subject" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="f-score" class="field-label">高考分数 <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <input id="f-score" name="score" type="number" inputmode="numeric" min="0" max="750" step="1" placeholder="0–750"
+                  class="field field-icon-right tnum" aria-describedby="err-score hint-score">
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">分</span>
+              </div>
+              <p id="err-score" class="field-error" data-error="score" hidden></p>
+              <p id="hint-score" class="mt-1 text-[11px] text-slate-400">满分 750 分</p>
+            </div>
+            <div>
+              <label for="f-rank" class="field-label">全省位次 <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <input id="f-rank" name="rank" type="number" inputmode="numeric" min="1" step="1" placeholder="如：11500"
+                  class="field field-icon-right tnum" aria-describedby="err-rank hint-rank">
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">名</span>
+              </div>
+              <p id="err-rank" class="field-error" data-error="rank" hidden></p>
+              <p id="hint-rank" class="mt-1 text-[11px] text-slate-400">按一分一段表填写</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">专业偏好 <span class="font-normal text-slate-400">（可多选）</span></span>
+            <div id="prefs" class="flex flex-wrap gap-2" role="group" aria-label="专业偏好"></div>
+          </div>
+
+          <div>
+            <span class="field-label">关注点 <span class="font-normal text-slate-400">（可多选）</span></span>
+            <div id="concerns" class="flex flex-wrap gap-2" role="group" aria-label="关注点"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="generate" class="btn btn-primary mt-5 w-full">
+          <iconify-icon icon="@fixed:lucide:sparkles" class="text-sm" aria-hidden="true"></iconify-icon>
+          生成冲稳保分析
+        </button>
+        <p class="mt-3 text-[11px] leading-5 text-slate-500">分析基于演示数据与院校最低位次，仅供参考，不展示录取概率。</p>
+      </form>
+
+      <section id="analysis-panel" class="min-h-[560px] rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="分析结果"></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="ai-drawer"></div>
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-fit max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2"></div>
+  <div id="demo-state" class="fixed bottom-4 left-4 z-30 hidden items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 shadow-lg backdrop-blur"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/analysis.js"></script>
+</body>
+</html>

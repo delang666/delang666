@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780"><rect width="1400" height="780" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图1 知愿系统分层架构</text>
+<rect x="80" y="100" width="230" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="195.0" y="147.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">页面层</text>
+<rect x="345" y="100" width="975" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="832.5" y="147.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">首页　院校分数　AI分析　助手抽屉</text>
+<polyline points="835,195 835,245" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="829.345448056554,233.2941876694152 835,245 840.654551943446,233.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="80" y="245" width="230" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="195.0" y="292.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">控制层</text>
+<rect x="345" y="245" width="975" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="832.5" y="292.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">UniversityController　ChatController　ChatHistoryController</text>
+<polyline points="835,340 835,390" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="829.345448056554,378.2941876694152 835,390 840.654551943446,378.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="80" y="390" width="230" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="195.0" y="437.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">服务层</text>
+<rect x="345" y="390" width="975" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="832.5" y="437.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">UniversityAdmissionService　AI服务工厂　ChatHistoryService</text>
+<polyline points="835,485 835,535" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="829.345448056554,523.2941876694152 835,535 840.654551943446,523.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="80" y="535" width="230" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="195.0" y="582.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">数据访问与适配</text>
+<rect x="345" y="535" width="975" height="95" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="832.5" y="582.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">MyBatis Mapper　RedisChatMemoryStore　模型与HTTP适配</text>
+<rect x="80" y="690" width="265" height="65" fill="#f4f6f8" stroke="#52677c" stroke-width="2"/>
+<text x="212.5" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">MySQL</text>
+<rect x="405" y="690" width="265" height="65" fill="#f4f6f8" stroke="#52677c" stroke-width="2"/>
+<text x="537.5" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">Redis</text>
+<rect x="730" y="690" width="265" height="65" fill="#f4f6f8" stroke="#52677c" stroke-width="2"/>
+<text x="862.5" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">录取数据接口</text>
+<rect x="1055" y="690" width="265" height="65" fill="#f4f6f8" stroke="#52677c" stroke-width="2"/>
+<text x="1187.5" y="722.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">模型服务</text>
+<polyline points="210,630 210,690" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="204.345448056554,678.2941876694152 210,690 215.654551943446,678.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="535,630 535,690" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="529.345448056554,678.2941876694152 535,690 540.654551943446,678.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="860,630 860,690" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="854.345448056554,678.2941876694152 860,690 865.654551943446,678.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1185,630 1185,690" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1179.345448056554,678.2941876694152 1185,690 1190.654551943446,678.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/></svg>

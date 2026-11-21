@@ -1,0 +1,17 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+participant "页面或工具" as P
+participant UniversityAdmissionService as S
+database MySQL as D
+participant 录取来源 as E
+P -> S : 查询专业
+S -> D : 按院校省份年份查询
+alt 缓存命中且JSON可读
+D --> S : 完整列表
+else 缓存未命中或损坏
+S -> E : 拉取完整列表
+E --> S : 结果
+S -> D : 尽力写回
+end
+S --> P : 按科类和关键词筛选后返回
+@enduml

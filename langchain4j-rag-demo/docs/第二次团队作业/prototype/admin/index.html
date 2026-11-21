@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运行概览 · 知愿管理后台</title>
+  <meta name="description" content="知愿管理后台运行概览：查询量、对话量、缓存与文档统计，以及系统服务状态（演示数据）。">
+  <script src="assets/guard.js"></script>
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+  <link rel="stylesheet" href="../assets/app.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body data-page="overview" data-shell="admin" class="min-h-dvh text-slate-900 antialiased">
+  <aside id="admin-sidebar" class="admin-aside fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-slate-200 bg-white"></aside>
+  <div class="admin-scrim fixed inset-0 z-30 bg-slate-900/30 lg:hidden" data-nav-close></div>
+
+  <div class="lg:pl-60">
+    <header id="admin-topbar" class="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur"></header>
+
+    <main class="mx-auto w-full max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl font-semibold tracking-tight text-slate-900">运行概览</h1>
+            <span class="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-700">拟实现设计</span>
+            <span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">演示数据</span>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-500">数据截至 <span id="updated-at" class="tnum">2026-11-21 20:40</span> · 所有统计均为演示数据</p>
+        </div>
+        <button type="button" id="refresh-stats" class="btn btn-secondary btn-sm">
+          <iconify-icon icon="@fixed:lucide:refresh-cw" class="text-sm" aria-hidden="true"></iconify-icon>
+          刷新数据
+        </button>
+      </div>
+
+      <div id="stat-grid" class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+      <div class="mt-4 grid gap-4 lg:grid-cols-[1.55fr_1fr]">
+        <section class="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="trend-title">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="trend-title" class="text-sm font-semibold text-slate-900">近 7 日查询量与对话量</h2>
+              <p class="mt-0.5 text-[11px] text-slate-500">按自然日统计 · 演示数据</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-500">
+              <span class="inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-blue-600"></span>查询量</span>
+              <span class="inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-teal-600"></span>对话量</span>
+            </div>
+          </div>
+          <div id="trend-chart" class="mt-3 h-[260px] w-full" role="img" aria-label="近 7 日查询量与对话量趋势图，演示数据"></div>
+        </section>
+
+        <section class="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="status-title">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="status-title" class="text-sm font-semibold text-slate-900">系统状态</h2>
+              <p class="mt-0.5 text-[11px] text-slate-500">最近一次检查 <span id="status-checked" class="tnum">20:38</span></p>
+            </div>
+            <button type="button" id="recheck" class="btn btn-ghost btn-sm">重新检测</button>
+          </div>
+          <div id="status-list" class="mt-4"></div>
+        </section>
+      </div>
+
+      <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_1.55fr]">
+        <section class="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="todo-title">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="todo-title" class="text-sm font-semibold text-slate-900">待处理事项</h2>
+            <span id="todo-count" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500"></span>
+          </div>
+          <div id="todo-list" class="mt-3 space-y-2"></div>
+        </section>
+
+        <section class="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="activity-title">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="activity-title" class="text-sm font-semibold text-slate-900">最近操作</h2>
+            <span class="text-[11px] text-slate-400">保留最近 7 天</span>
+          </div>
+          <ol id="activity-list" class="mt-3 divide-y divide-slate-100"></ol>
+        </section>
+      </div>
+
+      <p class="mt-4 flex items-start gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] leading-5 text-slate-500">
+        <iconify-icon icon="@fixed:lucide:info" class="mt-0.5 text-sm shrink-0 text-slate-400" aria-hidden="true"></iconify-icon>
+        本页为“拟实现设计”原型：统计口径、服务状态与操作记录均为演示数据，不代表真实系统运行情况。
+      </p>
+    </main>
+
+    <footer class="border-t border-slate-200 px-4 py-4 text-center text-[11px] text-slate-400">
+      知愿 · 管理后台原型 · 拟实现设计 · 硅基打工人
+    </footer>
+  </div>
+
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-fit max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2"></div>
+
+  <script src="https://registry.npmmirror.com/echarts/6.1.0/files/dist/echarts.min.js"></script>
+  <script src="../assets/data.js"></script>
+  <script src="assets/admin-data.js"></script>
+  <script src="assets/admin.js"></script>
+  <script src="assets/overview.js"></script>
+</body>
+</html>

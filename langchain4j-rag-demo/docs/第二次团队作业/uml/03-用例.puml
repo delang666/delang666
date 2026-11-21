@@ -1,0 +1,24 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+left to right direction
+actor "考生 / 家长" as U
+actor 管理员 as A
+rectangle 知愿 {
+usecase 查询院校 as S
+usecase 查询专业 as M
+usecase 志愿分析 as P
+usecase 继续追问 as C
+usecase 校验信息 as V
+usecase 查询数据 as D
+usecase "运行概览（拟实现）" as O
+usecase "数据管理（拟实现）" as G
+}
+U -- S
+U -- M
+U -- P
+U -- C
+P ..> V : <<include>>
+P ..> D : <<include>>
+A -- O
+A -- G
+@enduml

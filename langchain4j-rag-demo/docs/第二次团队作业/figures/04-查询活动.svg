@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650"><rect width="1400" height="650" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图4 专业查询活动图</text>
+<circle cx="80" cy="165" r="9" fill="#23364d"/>
+<polyline points="90,165 150,165" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="138.2941876694152,170.654551943446 150,165 138.2941876694152,159.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="150" y="120" width="300" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="300.0" y="165.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">解析院校、省份、年份</text>
+<polyline points="450,165 520,165" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="508.2941876694152,170.654551943446 520,165 508.2941876694152,159.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<polygon points="650,112.5 780.0,165 650,217.5 520.0,165" fill="white" stroke="#52677c"/>
+<text x="650" y="165" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">缓存可读？</text>
+<polyline points="780,165 930,165" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="918.2941876694152,170.654551943446 930,165 918.2941876694152,159.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="855.0" y="145.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">是</text>
+<rect x="930" y="120" width="350" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1105.0" y="165.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">读取完整专业列表</text>
+<polyline points="650,220 650,350" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="644.345448056554,338.2941876694152 650,350 655.654551943446,338.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="650.0" y="282.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">否</text>
+<rect x="475" y="350" width="350" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="650.0" y="395.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">请求外部录取来源</text>
+<polyline points="825,395 930,395" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="918.2941876694152,400.654551943446 930,395 918.2941876694152,389.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="930" y="350" width="350" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1105.0" y="395.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">尽力写回缓存</text>
+<polyline points="1105,210 1340,210 1340,535 1105,535" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1105,440 1105,500" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1099.345448056554,488.2941876694152 1105,500 1110.654551943446,488.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="500" y="500" width="780" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="890.0" y="540.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">按科类、关键词筛选；返回列表或空结果</text>
+<polyline points="500,540 170,540" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="181.7058123305848,534.345448056554 170,540 181.7058123305848,545.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<ellipse cx="150.0" cy="540.0" rx="15.0" ry="15.0" fill="white" stroke="#52677c" stroke-width="2"/>
+<circle cx="150" cy="540" r="9" fill="#23364d"/>
+<text x="700" y="615" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">读取失败尝试来源；写回失败不阻断返回；来源异常按错误或空结果处理</text></svg>

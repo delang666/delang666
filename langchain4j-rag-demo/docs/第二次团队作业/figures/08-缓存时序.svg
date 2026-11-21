@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800"><rect width="1400" height="800" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图8 专业分数缓存时序图</text>
+<rect x="8.0" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="95.0" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">页面 / 工具</text>
+<polyline points="95.0,169 95.0,755" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="411.3333333333333" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="498.3333333333333" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">院校服务</text>
+<polyline points="498.3333333333333,169 498.3333333333333,755" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="814.6666666666666" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="901.6666666666666" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">MySQL缓存</text>
+<polyline points="901.6666666666666,169 901.6666666666666,755" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1218.0" y="95" width="174" height="74" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1305.0" y="132.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">录取来源</text>
+<polyline points="1305.0,169 1305.0,755" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="95.0,220 498.3333333333333,220" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="486.6275210027485,225.654551943446 498.3333333333333,220 486.6275210027485,214.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="296.66666666666663" y="201.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">查询专业</text>
+<polyline points="498.3333333333333,300 901.6666666666666,300" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="889.9608543360819,305.654551943446 901.6666666666666,300 889.9608543360819,294.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="281.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">读取三元组缓存</text>
+<polyline points="901.6666666666666,380 498.3333333333333,380" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="510.03914566391813,374.345448056554 498.3333333333333,380 510.03914566391813,385.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="361.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">命中：返回 JSON</text>
+<polyline points="498.3333333333333,470 1305.0,470" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1293.2941876694151,475.654551943446 1305.0,470 1293.2941876694151,464.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="901.6666666666666" y="451.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">未命中或损坏：拉取</text>
+<polyline points="1305.0,550 498.3333333333333,550" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="510.03914566391813,544.345448056554 498.3333333333333,550 510.03914566391813,555.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="901.6666666666666" y="531.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">完整专业列表</text>
+<polyline points="498.3333333333333,630 901.6666666666666,630" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="889.9608543360819,635.654551943446 901.6666666666666,630 889.9608543360819,624.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="700.0" y="611.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">尽力写回</text>
+<polyline points="498.3333333333333,710 95.0,710" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="106.70581233058479,704.345448056554 95.0,710 106.7058123305848,715.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="296.66666666666663" y="691.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">筛选科类与关键词后返回</text>
+<text x="700" y="775" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">命中时跳过拉取与写回；写回失败不阻断返回</text></svg>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>院校分数 · 知愿</title>
+  <meta name="description" content="按省份、科类、院校类型查询院校投档最低分与最低位次，查看分专业分数。">
+  <script src="https://registry.npmmirror.com/@tailwindcss/browser/4.3.3/files/dist/index.global.js"></script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="scores" class="min-h-dvh bg-white text-slate-900 antialiased">
+  <div id="site-header"></div>
+
+  <main class="mx-auto max-w-6xl px-5 py-8">
+    <nav aria-label="面包屑" class="flex items-center gap-1.5 text-xs text-slate-500">
+      <a href="index.html" class="hover:text-blue-700">首页</a>
+      <iconify-icon icon="@fixed:lucide:chevron-right" class="text-xs text-slate-300" aria-hidden="true"></iconify-icon>
+      <span class="text-slate-700">院校分数</span>
+    </nav>
+
+    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">院校分数</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          按生源省份、科类和院校类型筛选，查看 2024 年本科批投档最低分与最低位次。点击院校名称可查看分专业分数。
+        </p>
+      </div>
+      <a href="analysis.html" class="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 transition hover:border-blue-300 hover:bg-blue-100">
+        <iconify-icon icon="@fixed:lucide:sparkles" class="text-sm" aria-hidden="true"></iconify-icon>
+        用这些分数做 AI 分析
+      </a>
+    </div>
+
+    <form id="filter-form" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" role="search" aria-label="院校筛选">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="sm:col-span-2 lg:col-span-4">
+          <label for="q" class="field-label">关键词</label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <iconify-icon icon="@fixed:lucide:search" class="text-sm" aria-hidden="true"></iconify-icon>
+            </span>
+            <input id="q" name="q" type="search" autocomplete="off" placeholder="院校名称或专业，如：计算机"
+              class="field field-icon-left">
+          </div>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="province" class="field-label">生源省份</label>
+          <select id="province" name="province" class="field"></select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="subject" class="field-label">科类</label>
+          <select id="subject" name="subject" class="field"></select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="region" class="field-label">地区</label>
+          <select id="region" name="region" class="field"></select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="type" class="field-label">院校类型</label>
+          <select id="type" name="type" class="field"></select>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <button type="submit" class="btn btn-primary">查询院校</button>
+        <button type="button" id="reset" class="btn btn-secondary">重置筛选</button>
+        <p id="filter-hint" class="ml-auto text-xs text-slate-500">演示数据，缺失值显示“暂无数据”</p>
+      </div>
+    </form>
+
+    <section class="mt-6" aria-labelledby="result-title">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 id="result-title" class="text-base font-semibold text-slate-900">
+            查询结果
+            <span id="result-count" class="ml-1 text-sm font-normal text-slate-500"></span>
+          </h2>
+          <p id="result-sub" class="mt-1 text-xs text-slate-500">河北 · 物理类 · 2024 年本科批（演示数据）</p>
+        </div>
+        <p class="flex items-center gap-1 text-xs text-slate-500">
+          <iconify-icon icon="@fixed:lucide:info" class="text-sm text-slate-400" aria-hidden="true"></iconify-icon>
+          分数与位次为演示值，仅供参考
+        </p>
+      </div>
+      <div id="results" class="mt-3"></div>
+      <div id="pagination" class="mt-4"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- 专业详情弹窗 -->
+  <div id="major-modal" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-slate-900/40" data-modal-close></div>
+    <div class="relative flex h-full w-full items-start justify-center overflow-y-auto p-4 sm:p-6">
+      <div role="dialog" aria-modal="true" aria-labelledby="major-title" class="my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <header class="flex items-start gap-3 border-b border-slate-200 px-5 py-4">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="major-title" class="text-lg font-semibold tracking-tight text-slate-900">院校专业分数</h2>
+              <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">演示数据</span>
+            </div>
+            <p id="major-sub" class="mt-1 text-xs text-slate-500"></p>
+          </div>
+          <button type="button" id="major-close" aria-label="关闭专业详情"
+            class="grid size-8 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+            <iconify-icon icon="@fixed:lucide:x" class="text-base" aria-hidden="true"></iconify-icon>
+          </button>
+        </header>
+
+        <div id="major-meta" class="grid grid-cols-2 gap-px bg-slate-100 sm:grid-cols-4"></div>
+
+        <div class="flex flex-col gap-3 border-b border-slate-100 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div id="major-tabs" role="tablist" aria-label="参考年份" class="inline-flex w-fit rounded-lg bg-slate-100 p-1"></div>
+          <div class="relative sm:w-64">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <iconify-icon icon="@fixed:lucide:search" class="text-sm" aria-hidden="true"></iconify-icon>
+            </span>
+            <label for="major-q" class="sr-only">搜索专业名称</label>
+            <input id="major-q" type="search" autocomplete="off" placeholder="搜索专业名称"
+              class="field field-icon-left py-2 text-xs">
+          </div>
+        </div>
+
+        <div id="major-body" class="scroll-thin max-h-[52vh] overflow-y-auto"></div>
+
+        <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3">
+          <p id="major-note" class="max-w-md text-[11px] leading-5 text-slate-500"></p>
+          <button type="button" data-modal-close class="btn btn-secondary btn-sm">关闭</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div id="ai-drawer"></div>
+  <div id="toast-root" class="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-fit max-w-[90vw] -translate-x-1/2 flex-col items-center gap-2"></div>
+  <div id="demo-state" class="fixed bottom-4 left-4 z-30 hidden items-center gap-1 rounded-full border border-slate-200 bg-white/95 p-1 shadow-lg backdrop-blur"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/scores.js"></script>
+</body>
+</html>

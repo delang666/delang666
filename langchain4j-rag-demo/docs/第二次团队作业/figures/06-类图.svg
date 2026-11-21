@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1030" viewBox="0 0 1400 1030"><rect width="1400" height="1030" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图6 已实现核心类依赖图</text>
+<rect x="70" y="110" width="420" height="155" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="70" y="110" width="420" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="280.0" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">ChatController</text>
+<text x="85" y="200" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+chat(memoryId, message)</text>
+<text x="85" y="240" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+analysis(profile)</text>
+<rect x="850" y="110" width="480" height="115" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="850" y="110" width="480" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1090.0" y="140.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">AiRagDemoServiceFactory</text>
+<text x="865" y="200" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+createAiRagDemoService(id)</text>
+<rect x="70" y="385" width="420" height="195" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="70" y="385" width="420" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="280.0" y="415.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">ChatHistoryService</text>
+<text x="85" y="475" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+save(message)</text>
+<text x="85" y="515" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+listBySessionId(id)</text>
+<text x="85" y="555" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+restoreMemory(id)</text>
+<rect x="850" y="360" width="480" height="195" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="850" y="360" width="480" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1090.0" y="390.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">UniversityAdmissionTool</text>
+<text x="865" y="450" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+searchUniversity(name)</text>
+<text x="865" y="490" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+getMajorScores(...)</text>
+<text x="865" y="530" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+getSchoolMinScore(...)</text>
+<rect x="850" y="660" width="480" height="155" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="850" y="660" width="480" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1090.0" y="690.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">UniversityAdmissionService</text>
+<text x="865" y="750" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+searchUniversities(...)</text>
+<text x="865" y="790" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+getMajorScoresBySchoolId(...)</text>
+<rect x="70" y="730" width="420" height="155" fill="white" stroke="#52677c" stroke-width="2"/>
+<rect x="70" y="730" width="420" height="60" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="280.0" y="760.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">ChatHistoryMapper</text>
+<text x="85" y="820" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+insert(history)</text>
+<text x="85" y="860" text-anchor="start" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#23364d">+listBySessionId(id)</text>
+<polyline points="490,160 850,160" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="838.2941876694152,165.654551943446 850,160 838.2941876694152,154.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="670.0" y="135.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">创建服务</text>
+<polyline points="280,265 280,385" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="274.345448056554,373.2941876694152 280,385 285.654551943446,373.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="280.0" y="325.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">保存历史</text>
+<polyline points="850,205 490,430" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="496.92960246711846,419.00088141496303 490,430 502.923415539557,428.5909823308648" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="670.0" y="297.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">恢复记忆</text>
+<polyline points="1090,225 1090,360" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1084.345448056554,348.2941876694152 1090,360 1095.654551943446,348.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1090.0" y="292.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">注入工具</text>
+<polyline points="1090,555 1090,660" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1084.345448056554,648.2941876694152 1090,660 1095.654551943446,648.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1090.0" y="607.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">复用服务</text>
+<polyline points="280,580 280,730" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="274.345448056554,718.2941876694152 280,730 285.654551943446,718.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="280.0" y="655.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">读写</text>
+<text x="700" y="970" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">UniversityController → UniversityAdmissionService → UniversityScoreCacheMapper</text></svg>

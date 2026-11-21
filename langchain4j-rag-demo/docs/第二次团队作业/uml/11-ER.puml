@@ -1,0 +1,39 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+entity "chat_history [现有]" as H {
+*id : BIGINT <<PK>>
+sessionId : BIGINT
+message : TEXT
+messageType : VARCHAR
+}
+entity "university_score_cache [现有]" as C {
+*id : BIGINT <<PK>>
+school_id
+province_id
+year
+score_data
+}
+package "拟新增" {
+entity chat_session as S {
+*id <<PK>>
+public_token_hash <<UK>>
+}
+entity data_source as D {
+*id <<PK>>
+source_url
+}
+entity admin_account as A {
+*id <<PK>>
+username <<UK>>
+}
+entity knowledge_document as K {
+*id <<PK>>
+source_id <<FK>>
+maintainer_id <<FK>>
+}
+}
+S ||..o{ H : 目标会话归属
+D |o..o{ C : 目标缓存来源
+D ||--o{ K : 文档来源
+A |o--o{ K : 维护者
+@enduml

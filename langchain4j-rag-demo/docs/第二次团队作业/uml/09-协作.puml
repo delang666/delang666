@@ -1,0 +1,19 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+object ":页面" as P
+object ":ChatController" as C
+object ":服务工厂" as F
+object ":历史服务" as H
+object ":AI服务" as A
+object ":查询工具" as T
+object ":院校服务" as S
+P --> C : 1 请求
+C --> F : 1.1 创建
+F --> H : 1.1.1 恢复
+C --> H : 1.2 保存用户
+C --> A : 2 对话
+A --> T : 2.1 查询
+T --> S : 2.1.1 查分
+A --> P : 3 流式返回
+C --> H : 4 正常完成保存
+@enduml

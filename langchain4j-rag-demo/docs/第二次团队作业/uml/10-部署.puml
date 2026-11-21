@@ -1,0 +1,16 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+node 浏览器 as B
+node "Java21 Spring Boot" as A {
+artifact "应用Jar与静态页面"
+}
+database MySQL as D
+database Redis as R
+cloud 录取数据接口 as E
+cloud 模型服务 as M
+B --> A : HTTP(S)
+A --> D
+A --> R
+A --> E
+A --> M
+@enduml

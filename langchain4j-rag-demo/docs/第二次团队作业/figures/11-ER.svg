@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000"><rect width="1400" height="1000" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图11 现有与目标实体关系图</text>
+<rect x="70" y="120" width="500" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="320.0" y="157.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="27" fill="#23364d">chat_history [现有]</text>
+<text x="320.0" y="192.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="27" fill="#23364d">PK id / sessionId</text>
+<text x="320.0" y="227.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="27" fill="#23364d">message / messageType</text>
+<rect x="800" y="120" width="520" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1060.0" y="159.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">university_score_cache [现有]</text>
+<text x="1060.0" y="192.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">PK id / UK school,province,year</text>
+<text x="1060.0" y="225.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">score_data</text>
+<rect x="35" y="365" width="1330" height="560" fill="#fafbfd" stroke="#52677c" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="700" y="400" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">虚线区域：拟新增实体；跨区域关系尚未落库</text>
+<rect x="70" y="470" width="500" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="320.0" y="508.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">chat_session</text>
+<text x="320.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">PK id / UK public_token_hash</text>
+<text x="320.0" y="576.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">status / title</text>
+<rect x="800" y="470" width="520" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1060.0" y="508.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">data_source</text>
+<text x="1060.0" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">PK id / source_url</text>
+<text x="1060.0" y="576.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">verified_at / enabled</text>
+<rect x="70" y="735" width="500" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="320.0" y="773.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">admin_account</text>
+<text x="320.0" y="807.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">PK id / UK username</text>
+<text x="320.0" y="841.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">password_hash / enabled</text>
+<rect x="800" y="735" width="520" height="145" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1060.0" y="773.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">knowledge_document</text>
+<text x="1060.0" y="807.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">PK id / FK source_id</text>
+<text x="1060.0" y="841.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">FK maintainer_id / version</text>
+<polyline points="320,470 320,265" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="325.654551943446,276.7058123305848 320,265 314.345448056554,276.7058123305848" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="320.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">1 → 0..* 消息</text>
+<polyline points="1060,470 1060,265" fill="none" stroke="#52677c" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="1065.654551943446,276.7058123305848 1060,265 1054.345448056554,276.7058123305848" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1060.0" y="367.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">0..1 → 0..* 缓存</text>
+<polyline points="1060,615 1060,735" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1054.345448056554,723.2941876694152 1060,735 1065.654551943446,723.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1060.0" y="675.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">1 → 0..* 文档</text>
+<polyline points="570,810 800,810" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="788.2941876694152,815.654551943446 800,810 788.2941876694152,804.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="685.0" y="784.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">0..1 → 0..*</text>
+<text x="700" y="965" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">箭头父实体指向子实体；数字为基数；两张现有表彼此无外键</text></svg>

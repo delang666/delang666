@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650"><rect width="1400" height="650" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图5 AI 志愿分析活动图</text>
+<circle cx="70" cy="155" r="9" fill="#23364d"/>
+<polyline points="80,155 130,155" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="118.2941876694152,160.654551943446 130,155 118.2941876694152,149.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="130" y="110" width="270" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="265.0" y="155.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">填写并校验信息</text>
+<polyline points="400,155 460,155" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="448.2941876694152,160.654551943446 460,155 448.2941876694152,149.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<polygon points="565,105.0 670.0,155 565,205.0 460.0,155" fill="white" stroke="#52677c"/>
+<text x="565" y="155" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">通过？</text>
+<polyline points="565,205 565,300" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="559.345448056554,288.2941876694152 565,300 570.654551943446,288.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="565.0" y="247.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">是</text>
+<rect x="400" y="300" width="330" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="565.0" y="345.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">恢复记忆并保存消息</text>
+<polyline points="670,155 850,155" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="838.2941876694152,160.654551943446 850,155 838.2941876694152,149.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="760.0" y="135.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">否</text>
+<rect x="850" y="110" width="380" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1040.0" y="155.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">提示错误并保留输入</text>
+<polyline points="730,345 850,345" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="838.2941876694152,350.654551943446 850,345 838.2941876694152,339.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="850" y="300" width="380" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1040.0" y="345.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">模型生成与工具查证</text>
+<polyline points="1040,390 1040,495" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1034.345448056554,483.2941876694152 1040,495 1045.654551943446,483.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<rect x="850" y="495" width="380" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1040.0" y="540.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">流式展示并支持追问</text>
+<polyline points="850,540 700,540" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="711.7058123305848,534.345448056554 700,540 711.7058123305848,545.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<polygon points="570,492.5 700.0,540 570,587.5 440.0,540" fill="white" stroke="#52677c"/>
+<text x="570" y="540" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">正常完成？</text>
+<polyline points="440,540 350,540" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="361.7058123305848,534.345448056554 350,540 361.7058123305848,545.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="395.0" y="520.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">是</text>
+<rect x="80" y="500" width="270" height="80" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="215.0" y="540.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="24" fill="#23364d">保存完整 AI 回复</text>
+<polyline points="570,585 570,620" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="564.345448056554,608.2941876694152 570,620 575.654551943446,608.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="800" y="622" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">否：停止或错误提示，部分回复未保证落库</text></svg>

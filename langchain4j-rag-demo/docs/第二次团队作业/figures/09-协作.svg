@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820"><rect width="1400" height="820" fill="white"/>
+<text x="700" y="34" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="34" fill="#23364d">图9 AI 对象协作图 通信图</text>
+<rect x="70" y="115" width="340" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="240.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:页面</text>
+<rect x="540" y="115" width="350" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="715.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">:ChatController</text>
+<rect x="1030" y="115" width="310" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1185.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:服务工厂</text>
+<rect x="1030" y="400" width="310" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="1185.0" y="445.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:历史服务</text>
+<rect x="540" y="400" width="350" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="715.0" y="445.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:AI服务</text>
+<rect x="70" y="400" width="340" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="240.0" y="445.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:查询工具</text>
+<rect x="70" y="665" width="340" height="90" fill="#eaf2fc" stroke="#52677c" stroke-width="2"/>
+<text x="240.0" y="710.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#23364d">:院校服务</text>
+<polyline points="410,145 540,145" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="528.2941876694152,150.654551943446 540,145 528.2941876694152,139.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="475.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">1 请求</text>
+<polyline points="890,145 1030,145" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1018.2941876694152,150.654551943446 1030,145 1018.2941876694152,139.345448056554" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="960.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">1.1 创建</text>
+<polyline points="1185,205 1185,400" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1179.345448056554,388.2941876694152 1185,400 1190.654551943446,388.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1185.0" y="302.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">1.1.1 恢复</text>
+<polyline points="840,205 1080,400" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1067.349236413749,397.0069780012864 1080,400 1074.4806739212502,388.2298241459003" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="960.0" y="282.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">1.2 保存用户</text>
+<polyline points="715,205 715,400" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="709.345448056554,388.2941876694152 715,400 720.654551943446,388.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="715.0" y="302.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">2 对话</text>
+<polyline points="540,445 410,445" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="421.7058123305848,439.345448056554 410,445 421.7058123305848,450.654551943446" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="475.0" y="421.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">2.1 查询</text>
+<polyline points="240,490 240,665" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="234.345448056554,653.2941876694152 240,665 245.654551943446,653.2941876694152" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="240.0" y="577.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">2.1.1 查分</text>
+<polyline points="540,410 290,205" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="302.6371636046324,208.04993377465058 290,205 295.4662916690412,216.7948995497618" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="415.0" y="285.5" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#23364d">3 流式返回</text>
+<polyline points="890,175 970,175 970,565 1185,565" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1185,565 1185,490" fill="none" stroke="#52677c" stroke-width="2"/>
+<polyline points="1190.654551943446,501.7058123305848 1185,490 1179.345448056554,501.7058123305848" fill="none" stroke="#52677c" stroke-width="2"/>
+<text x="1080" y="602" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#23364d">4 正常完成后保存</text>
+<text x="850" y="700" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">编号描述消息次序与嵌套调用</text>
+<text x="850" y="733" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei,sans-serif" font-size="25" fill="#23364d">4 仅在正常完成时执行</text></svg>
